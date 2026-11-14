@@ -1,0 +1,22 @@
+main:
+  addi %sp, $sp, -32  #aloca espaço pro vetor + tmanho + dir + esq
+  sw $fp, 28($sp)  #salva fp
+  addi $fp, $sp, 28 #fp aponta pra ele mesmo
+  
+  #inicializa vetor
+  addi $a0, $a0, 5
+  addi $a1, $a1, 4
+  addi $a2, $a2, 3
+  addi $a3, $a3, 2
+  addi $a4, $a4, 1
+  addi $a5, $a5, 6  #tamanho = 6
+
+  add $a6, $zero, $a6 #esq = 0
+  addi $a7, $$a5, -1 #dir = tamanho - 1
+  jal MergeSort
+  MergeSort:  
+      addi $sp, $sp, -8
+      sw $ra, 4($sp)  #salva o endereço de retorno
+      mov 
+      beq 
+

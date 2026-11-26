@@ -1,5 +1,0 @@
-MergeSort:  addi $sp, $sp, -8
-            sw $ra, 4($sp)  #salva o endereço de retorno
-            mov 
-            beq 
-

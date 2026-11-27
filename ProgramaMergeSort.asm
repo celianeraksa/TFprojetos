@@ -92,4 +92,35 @@
     
     # junção ordenada das duas metades ordenadas, usando troca simples (bubble) local
     merge:
-        
+        move $t3, $a1 # t3 = direita
+
+    for_externo: 
+        # Se esq < t3, entra no for e t3--
+        slt $t4, $a2, $t3
+        beq $t4, $zero, fim_merge
+        move $t4, $a2
+
+    for_interno:
+        #for t4(j) = esq, t4(j) < limite(t3), t4++
+        slt $t5, $t4, $t3   # Se t4(j) < limite, 0
+        beq $t5, $zero, fim_for_interno
+
+        sll $t5, $t4, 2     # calcula t4(j) * 4 (índice para bytes)
+        add $t5, $a0, $t5   # calcula o endereço de vetor[j]
+
+        lw $t6, 0($t5)      # t6 = vetor[j]
+        lw $t7, 4($t5)      # t7 = vetor[j + 1]
+
+        slt $t5, $t7, $t6   # se vetor[j + 1] < vetor[j] -> t5 = 1, senão, t5 = 0
+        beq $t5, $zero, nao_troca
+
+    nao_troca:
+        addi $t4, $t4, 1    # j++
+        j for_interno       # vai para a proxima iteracao
+
+    fim_for_interno:
+        addi $t3, $t3, -1 # Sai do for interno e limite do for externo diminui em 1
+        j for_externo
+
+    fim_merge:
+        jr $ra

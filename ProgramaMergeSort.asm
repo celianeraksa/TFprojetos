@@ -16,11 +16,12 @@
         li $a1, 0                 # $a1 = esq = 0
 
         li $t0, 0                 # t0 indica o índice atual do vetor (bytes)
-        li $t2, 4                 #t2 vai ser usado pra preencher o vetor de 4 a 1
+        li $t2, 4                 # t2 vai ser usado pra preencher o vetor de 4 a 1
         
-        li $t1, 5                 # t1 eh o tamanho do vetor (bytes)
+        li $t1, 4                 # t1 eh o tamanho do vetor (bytes)
         addi $a2, $t1, -1         # dir = tam - 1
 
+        li $t3, 16                # t3 = limite em bytes para preencher
         jal preencheVetor
         jal merge_sort
 
@@ -34,13 +35,14 @@
     # ----------------------------------------------------------------
 
     # { 4, 3, 2, 1}
-    preencheVetor:
-      beq $t0, $t1, vetorCheio    #quando indice = TAM, terminou de preencher
-      sw $t2, vetor($t0)          #vetor no indice t0 recebe t2 atual 
-      addi $t0, $t0, 4            #indice vai pro proximo elemento
-      addi $t2, $t2, -1           #valor diminui uma unidade
-      j preencheVetor
-    vetorCheio: jr $ra
+    preenche_vetor:
+        beq $t0, $t3, vetor_cheio    #quando indice = TAM, terminou de preencher
+        sw $t2, vetor($t0)          #vetor no indice t0 recebe t2 atual 
+        addi $t0, $t0, 4            #indice vai pro proximo elemento
+        addi $t2, $t2, -1           #valor diminui uma unidade
+        j preencheVetor
+    vetor_cheio: 
+        jr $ra
 
 
     merge_sort:
@@ -61,7 +63,7 @@
 
         # Recursão 1
         # parametros : vetor ($a0), esq($a1), "nova direita" (meio $s0)
-        move $a2 = $s0
+        move $a2, $s0
         jal merge_sort
 
         # Recursão 2
@@ -73,7 +75,7 @@
         # parametros : v, esq, meio, direita
         lw $a1, 8($sp)
         lw $a2, 4($sp)
-        jal merge
+        jal merge_sort
 
 
     fim_merge_sort: 
@@ -92,13 +94,13 @@
     
     # junção ordenada das duas metades ordenadas, usando troca simples (bubble) local
     merge:
-        move $t3, $a1 # t3 = direita
+        move $t3, $a2 # t3 = direita
 
     for_externo: 
         # Se esq < t3, entra no for e t3--
-        slt $t4, $a2, $t3
+        slt $t4, $a1, $t3
         beq $t4, $zero, fim_merge
-        move $t4, $a2
+        move $t4, $a1
 
     for_interno:
         #for t4(j) = esq, t4(j) < limite(t3), t4++
@@ -111,8 +113,8 @@
         lw $t6, 0($t5)      # t6 = vetor[j]
         lw $t7, 4($t5)      # t7 = vetor[j + 1]
 
-        slt $t5, $t7, $t6   # se vetor[j + 1] < vetor[j] -> t5 = 1, senão, t5 = 0
-        beq $t5, $zero, nao_troca
+        slt $t8, $t7, $t6   # se vetor[j + 1] < vetor[j] -> t8 = 1, senão, t8 = 0
+        beq $t8, $zero, nao_troca
 
         sw $t7, 0($t5)      # escreve o valor de v[j+1] em v[j]
         sw $t6, 4($t5)      # escreve o valor de v[j] em v[j+1]

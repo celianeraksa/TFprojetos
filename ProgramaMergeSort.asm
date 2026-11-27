@@ -1,9 +1,15 @@
+# Trabalho Final de Projetos - Merge Sort em MIPS Assembly
+# Integrantes - Myllena Roberto Farias, Celiane Machado, Ana Beatriz Cavalcante
+
 .data
     vetor:
         .align 2
         .space 20 #4 elementos + 1 espaco por seguranca
 
 .text
+    # ----------------------------------------------------------------
+    #                          1. (main)
+    # ----------------------------------------------------------------
     main:
         #alteracoes de tamanho em bytes -> indice (ver se fica mais facil)
         la $a0, vetor             # $a0 = endereço base do vetor
@@ -23,7 +29,10 @@
         syscall                   # chama o sistema para finalizar
 
 
-    # --------------------------- FUNÇÕES -------------------------------------
+    # ----------------------------------------------------------------
+    #                        2. (merge_sort)                           
+    # ----------------------------------------------------------------
+
     # { 4, 3, 2, 1}
     preencheVetor:
       beq $t0, $t1, vetorCheio    #quando indice = TAM, terminou de preencher
@@ -46,26 +55,41 @@
         slt $t3, $a1, $a2                   # Se a1 < a2, t3 = 1, senão, t3 = 0;
         beq $t3, $zero, fim_merge_sort      # se a1 >= a2, pula para o fim
 
-        #calcular o meio (s0) -> esq + (dir - esq) / 2 (evita overflow em vetores grandes)
-        sub $s0, $a2, $a1         # s0 = dir - esq
-        srl $s0, $t4, 1           # s0 / 2 
-        add $s0, $a1, $t4         # s0 = esq + (dir - esq)/2
+        #calcular o meio (s0) -> (esq + dir) / 2
+        add $s0, $a1, $a2
+        srl $s0, $s0, 1
 
-        # Aqui vai ter que tomar cuidado com a pilha, já que vai ter chamada recursiva.
-        # parametros : vetor, esq, meio
+        # Recursão 1
+        # parametros : vetor ($a0), esq($a1), "nova direita" (meio $s0)
+        move $a2 = $s0
         jal merge_sort
 
-        # volta aqui depois
+        # Recursão 2
         # parametros : vetor, meio, direita
-        # copia meio em a1
+        addi $a1, $s0, 1                    #(esq = meio + 1)
+        lw $a2, 4($sp)
         jal merge_sort
 
-        # volta aqui depois
         # parametros : v, esq, meio, direita
-        # copia meio em a2
+        lw $a1, 8($sp)
+        lw $a2, 4($sp)
         jal merge
 
 
-    exit: jr $ra
+    fim_merge_sort: 
+        # Restaura a pilha
+        lw $s0, 0($sp)
+        lw $a2, 4($sp)
+        lw $a1, 8($sp)
+        lw $a0, 12($sp) 
+        lw $ra, 16($sp)         
+        addi $sp, $sp, 20
+        jr $ra
     
+    # ----------------------------------------------------------------
+    #                          3. (merge)
+    # ----------------------------------------------------------------
+    
+    # junção ordenada das duas metades ordenadas, usando troca simples (bubble) local
     merge:
+        

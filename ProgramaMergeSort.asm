@@ -22,7 +22,7 @@
         addi $a2, $t1, -1         # dir = tam - 1
 
         li $t3, 16                # t3 = limite em bytes para preencher
-        jal preencheVetor
+        jal preenche_vetor
         jal merge_sort
 
         # Encerrar o programa
@@ -40,7 +40,7 @@
         sw $t2, vetor($t0)          #vetor no indice t0 recebe t2 atual 
         addi $t0, $t0, 4            #indice vai pro proximo elemento
         addi $t2, $t2, -1           #valor diminui uma unidade
-        j preencheVetor
+        j preenche_vetor
     vetor_cheio: 
         jr $ra
 

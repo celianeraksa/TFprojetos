@@ -114,6 +114,9 @@
         slt $t5, $t7, $t6   # se vetor[j + 1] < vetor[j] -> t5 = 1, senão, t5 = 0
         beq $t5, $zero, nao_troca
 
+        sw $t7, 0($t5)      # escreve o valor de v[j+1] em v[j]
+        sw $t6, 4($t5)      # escreve o valor de v[j] em v[j+1]
+
     nao_troca:
         addi $t4, $t4, 1    # j++
         j for_interno       # vai para a proxima iteracao

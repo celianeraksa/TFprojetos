@@ -75,7 +75,7 @@
         # parametros : v, esq, meio, direita
         lw $a1, 8($sp)
         lw $a2, 4($sp)
-        jal merge_sort
+        jal merge
 
 
     fim_merge_sort: 

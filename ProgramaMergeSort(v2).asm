@@ -1,5 +1,5 @@
 # Trabalho Final de Projetos - Merge Sort em MIPS Assembly
-# Integrantes - Myllena Roberto Farias (GRR 2026****), Celiane Machado (GRR 20260578), Ana Beatriz Cavalcante (GRR 20265062)
+# Integrantes - Myllena Roberto Farias (GRR 20263159), Celiane Machado (GRR 20260578), Ana Beatriz Cavalcante (GRR 20265062)
 # Nesta versão, declaramos um vetor fixo com mais valores e variação.
 
 .data
